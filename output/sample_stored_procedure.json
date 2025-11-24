@@ -1,0 +1,37 @@
+{
+    "database": "CREATE",
+    "tables": {
+        "orders": [
+            "order_id INT PRIMARY KEY",
+            "customer_name VARCHAR(100)",
+            "amount DECIMAL(10",
+            "2)",
+            "order_date DATE"
+        ]
+    },
+    "inserts": {
+        "orders": [
+            [
+                "1",
+                "Alice",
+                "120.50",
+                "2025-01-10')",
+                "(2",
+                "Bob",
+                "540.00",
+                "2025-01-11')",
+                "(3",
+                "Charlie",
+                "250.75",
+                "2025-01-12"
+            ]
+        ]
+    },
+    "stored_procedures": [
+        {
+            "name": "GetHighValueOrders",
+            "parameters": "IN min_amount DECIMAL(10,2)",
+            "body": "SELECT order_id, customer_name, amount\n    FROM orders\n    WHERE amount > min_amount;"
+        }
+    ]
+}
